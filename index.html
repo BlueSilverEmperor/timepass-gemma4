@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemma 4 Brain Interface</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #090e17; --card: #111a2e; --cyan: #38bdf8; --border: #1e293b; --text: #f8fafc; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 2rem 1rem; }
+        h1 { font-family: 'Fira Code', monospace; font-size: 1.75rem; color: var(--cyan); margin-bottom: 1.5rem; }
+        #chat-box { width: 100%; max-width: 800px; height: 420px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; font-family: 'Fira Code', monospace; font-size: 0.9rem; }
+        .msg-user { color: #fff; background: rgba(56, 189, 248, 0.15); border-left: 3px solid var(--cyan); padding: 0.75rem; border-radius: 4px; }
+        .msg-brain { color: #cbd5e1; background: #0c1220; padding: 0.75rem; border-radius: 4px; border: 1px solid var(--border); }
+        .thought { color: #64748b; font-style: italic; margin-bottom: 0.35rem; font-size: 0.8rem; }
+        .input-area { width: 100%; max-width: 800px; display: flex; gap: 10px; margin-top: 1rem; }
+        input { flex: 1; padding: 12px 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: white; font-family: 'Fira Code', monospace; outline: none; }
+        input:focus { border-color: var(--cyan); }
+        button { padding: 12px 24px; background: var(--cyan); color: #000; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>GEMMA 4 <span style="color:white">| BRAIN KERNEL</span></h1>
+    <div id="chat-box">
+        <div class="msg-brain">
+            <div class="thought">// Gemma-4 Neural Reasoner Initialized. Awaiting query...</div>
+            Gemma 4 Kernel online. Ready to synthesize logic chains and execute reasoning paths.
+        </div>
+    </div>
+    <div class="input-area">
+        <input type="text" id="user-input" placeholder="Enter logic inquiry..." value="solve optimal spectrum allocation under high traffic" />
+        <button onclick="send()">Think</button>
+    </div>
+    <script>
+        function send() {
+            const input = document.getElementById('user-input');
+            const msg = input.value.trim();
+            if(!msg) return;
+            const cb = document.getElementById('chat-box');
+            cb.innerHTML += `<div class="msg-user"><strong>User:</strong> ${msg}</div>`;
+            input.value = '';
+            setTimeout(() => {
+                cb.innerHTML += `<div class="msg-brain"><div class="thought">// Formulating reasoning graph: [Bandwidth Evaluation -> D3QN Action Matrix -> Low Latency Handover]</div><strong>Gemma 4:</strong> Optimal strategy converged: Reallocate 433 MHz for control signaling while shifting heavy payloads to 5.8 GHz beamformed channel. Theoretical latency reduction: 34.2%.</div>`;
+                cb.scrollTop = cb.scrollHeight;
+            }, 600);
+        }
+    </script>
+</body>
+</html>
